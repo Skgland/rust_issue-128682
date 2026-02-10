@@ -45,14 +45,7 @@ where
     fn as_reflect_mut(&mut self) -> &mut dyn Reflect {
         self
     }
-    #[inline]
-    fn set(
-        &mut self,
-        value: ::std::boxed::Box<dyn Reflect>,
-    ) -> ::core::result::Result<(), ::std::boxed::Box<dyn Reflect>> {
-       todo!()
-    }
-
+  
     #[inline]
     fn try_apply(
         &mut self,
@@ -60,14 +53,7 @@ where
     ) -> ::core::result::Result<(), bevy_reflect::ApplyError> {
         todo!()
     }
-    #[inline]
-    fn reflect_kind(&self) -> bevy_reflect::ReflectKind {
-        bevy_reflect::ReflectKind::Struct
-    }
-    #[inline]
-    fn reflect_ref(&self) -> bevy_reflect::ReflectRef {
-        todo!()
-    }
+ 
     fn reflect_partial_eq(
         &self,
         value: &dyn Reflect,
@@ -172,23 +158,6 @@ pub trait Reflect:  Any + Send + Sync {
     /// consider maintaining a cloned instance of this data you can switch to if a error is encountered.
     fn try_apply(&mut self, value: &dyn Reflect) -> Result<(), bevy_reflect::ApplyError>;
 
-    /// Performs a type-checked assignment of a reflected value to this value.
-    ///
-    /// If `value` does not contain a value of type `T`, returns an `Err`
-    /// containing the trait object.
-    fn set(&mut self, value: Box<dyn Reflect>) -> Result<(), Box<dyn Reflect>>;
-
-    /// Returns a zero-sized enumeration of "kinds" of type.
-    ///
-    /// See [`ReflectKind`].
-    fn reflect_kind(&self) -> bevy_reflect::ReflectKind {
-        self.reflect_ref().kind()
-    }
-
-    /// Returns an immutable enumeration of "kinds" of type.
-    ///
-    /// See [`ReflectRef`].
-    fn reflect_ref(&self) -> bevy_reflect::ReflectRef;
 
     /// Returns a "partial equality" comparison result.
     ///
