@@ -7,11 +7,9 @@ pub struct MweReflected {
 }
 
 
-
 impl Reflect for MweReflected
 where
-    MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
-        + bevy_reflect::__macro_exports::RegisterForReflection,
+    MweUnreflected: Reflect,
 {
     #[inline]
     fn get_represented_type_info(
