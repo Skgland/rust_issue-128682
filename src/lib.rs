@@ -8,7 +8,6 @@ const _: () = {
     #[allow(unused_mut)]
     impl bevy::reflect::GetTypeRegistration for MweReflected
     where
-        Self: ::core::any::Any + ::core::marker::Send + ::core::marker::Sync,
         MweUnreflected: bevy::reflect::FromReflect + bevy::reflect::TypePath
             + bevy::reflect::__macro_exports::RegisterForReflection,
     {
@@ -33,7 +32,6 @@ const _: () = {
     }
     impl bevy::reflect::Typed for MweReflected
     where
-        Self: ::core::any::Any + ::core::marker::Send + ::core::marker::Sync,
         MweUnreflected: bevy::reflect::FromReflect + bevy::reflect::TypePath
             + bevy::reflect::__macro_exports::RegisterForReflection,
     {
@@ -60,7 +58,6 @@ const _: () = {
     }
     impl bevy::reflect::TypePath for MweReflected
     where
-        Self: ::core::any::Any + ::core::marker::Send + ::core::marker::Sync,
     {
         fn type_path() -> &'static str {
             "client::MweReflected"
@@ -80,7 +77,6 @@ const _: () = {
     }
     impl bevy::reflect::Struct for MweReflected
     where
-        Self: ::core::any::Any + ::core::marker::Send + ::core::marker::Sync,
         MweUnreflected: bevy::reflect::FromReflect + bevy::reflect::TypePath
             + bevy::reflect::__macro_exports::RegisterForReflection,
     {
@@ -145,7 +141,6 @@ const _: () = {
     }
     impl bevy::reflect::Reflect for MweReflected
     where
-        Self: ::core::any::Any + ::core::marker::Send + ::core::marker::Sync,
         MweUnreflected: bevy::reflect::FromReflect + bevy::reflect::TypePath
             + bevy::reflect::__macro_exports::RegisterForReflection,
     {
@@ -247,7 +242,6 @@ const _: () = {
     }
     impl bevy::reflect::FromReflect for MweReflected
     where
-        Self: ::core::any::Any + ::core::marker::Send + ::core::marker::Sync,
         MweUnreflected: bevy::reflect::FromReflect + bevy::reflect::TypePath
             + bevy::reflect::__macro_exports::RegisterForReflection,
     {
