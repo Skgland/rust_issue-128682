@@ -46,10 +46,6 @@ where
         self
     }
     #[inline]
-    fn clone_value(&self) -> ::std::boxed::Box<dyn Reflect> {
-        todo!()
-    }
-    #[inline]
     fn set(
         &mut self,
         value: ::std::boxed::Box<dyn Reflect>,
@@ -70,14 +66,6 @@ where
     }
     #[inline]
     fn reflect_ref(&self) -> bevy_reflect::ReflectRef {
-        todo!()
-    }
-    #[inline]
-    fn reflect_mut(&mut self) -> bevy_reflect::ReflectMut {
-        todo!()
-    }
-    #[inline]
-    fn reflect_owned(self: ::std::boxed::Box<Self>) -> bevy_reflect::ReflectOwned {
         todo!()
     }
     fn reflect_partial_eq(
@@ -202,64 +190,11 @@ pub trait Reflect:  Any + Send + Sync {
     /// See [`ReflectRef`].
     fn reflect_ref(&self) -> bevy_reflect::ReflectRef;
 
-    /// Returns a mutable enumeration of "kinds" of type.
-    ///
-    /// See [`ReflectMut`].
-    fn reflect_mut(&mut self) -> bevy_reflect::ReflectMut;
-
-    /// Returns an owned enumeration of "kinds" of type.
-    ///
-    /// See [`ReflectOwned`].
-    fn reflect_owned(self: Box<Self>) -> bevy_reflect::ReflectOwned;
-
-    /// Clones the value as a `Reflect` trait object.
-    ///
-    /// When deriving `Reflect` for a struct, tuple struct or enum, the value is
-    /// cloned via [`Struct::clone_dynamic`], [`TupleStruct::clone_dynamic`],
-    /// or [`Enum::clone_dynamic`], respectively.
-    /// Implementors of other `Reflect` subtraits (e.g. [`List`], [`Map`]) should
-    /// use those subtraits' respective `clone_dynamic` methods.
-    fn clone_value(&self) -> Box<dyn Reflect>;
-
-    /// Returns a hash of the value (which includes the type).
-    ///
-    /// If the underlying type does not support hashing, returns `None`.
-    fn reflect_hash(&self) -> Option<u64> {
-        None
-    }
-
     /// Returns a "partial equality" comparison result.
     ///
     /// If the underlying type does not support equality testing, returns `None`.
     fn reflect_partial_eq(&self, _value: &dyn Reflect) -> Option<bool> {
         None
-    }
-
-    /// Debug formatter for the value.
-    ///
-    /// Any value that is not an implementor of other `Reflect` subtraits
-    /// (e.g. [`List`], [`Map`]), will default to the format: `"Reflect(type_path)"`,
-    /// where `type_path` is the [type path] of the underlying type.
-    ///
-    /// [type path]: TypePath::type_path
-    fn debug(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        todo!()
-    }
-
-    /// Indicates whether or not this type is a _dynamic_ type.
-    ///
-    /// Dynamic types include the ones built-in to this [crate],
-    /// such as [`DynamicStruct`], [`DynamicList`], and [`DynamicTuple`].
-    /// However, they may be custom types used as proxies for other types
-    /// or to facilitate scripting capabilities.
-    ///
-    /// By default, this method will return `false`.
-    ///
-    /// [`DynamicStruct`]: crate::DynamicStruct
-    /// [`DynamicList`]: crate::DynamicList
-    /// [`DynamicTuple`]: crate::DynamicTuple
-    fn is_dynamic(&self) -> bool {
-        false
     }
 }
 
