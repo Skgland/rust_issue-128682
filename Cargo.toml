@@ -1,0 +1,20 @@
+#### Workspace Cargo.toml
+[workspace]
+resolver = "2"        
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[package]
+name = "client"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["dylib"]
+
+[dependencies]
+bevy = { version = "0.14", features = ["dynamic_linking"], default-features = false}
