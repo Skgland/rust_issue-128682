@@ -4,32 +4,6 @@ pub struct MweReflected {
     pub field: MweUnreflected,
 }
 
-impl bevy_reflect::Typed for MweReflected
-where
-    MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
-        + bevy_reflect::__macro_exports::RegisterForReflection,
-{
-    fn type_info() -> &'static bevy_reflect::TypeInfo {
-        static CELL: bevy_reflect::utility::NonGenericTypeInfoCell = bevy_reflect::utility::NonGenericTypeInfoCell::new();
-        CELL.get_or_set(|| {
-            bevy_reflect::TypeInfo::Struct(
-                bevy_reflect::StructInfo::new::<
-                    Self,
-                >(
-                        &[
-                            bevy_reflect::NamedField::new::<MweUnreflected>("field")
-                                .with_custom_attributes(
-                                    bevy_reflect::attributes::CustomAttributes::default(),
-                                ),
-                        ],
-                    )
-                    .with_custom_attributes(
-                        bevy_reflect::attributes::CustomAttributes::default(),
-                    ),
-            )
-        })
-    }
-}
 
 impl bevy_reflect::TypePath for MweReflected
 where
@@ -125,7 +99,7 @@ where
     fn get_represented_type_info(
         &self,
     ) -> ::core::option::Option<&'static bevy_reflect::TypeInfo> {
-        ::core::option::Option::Some(<Self as bevy_reflect::Typed>::type_info())
+        todo!()
     }
     #[inline]
     fn into_any(
