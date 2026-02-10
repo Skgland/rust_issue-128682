@@ -25,71 +25,6 @@ where
     }
 }
 
-impl bevy_reflect::Struct for MweReflected
-where
-    MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
-        + bevy_reflect::__macro_exports::RegisterForReflection,
-{
-    fn field(
-        &self,
-        name: &str,
-    ) -> ::core::option::Option<&dyn bevy_reflect::Reflect> {
-        match name {
-            "field" => ::core::option::Option::Some(&self.field),
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn field_mut(
-        &mut self,
-        name: &str,
-    ) -> ::core::option::Option<&mut dyn bevy_reflect::Reflect> {
-        match name {
-            "field" => ::core::option::Option::Some(&mut self.field),
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn field_at(
-        &self,
-        index: usize,
-    ) -> ::core::option::Option<&dyn bevy_reflect::Reflect> {
-        match index {
-            0usize => ::core::option::Option::Some(&self.field),
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn field_at_mut(
-        &mut self,
-        index: usize,
-    ) -> ::core::option::Option<&mut dyn bevy_reflect::Reflect> {
-        match index {
-            0usize => ::core::option::Option::Some(&mut self.field),
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn name_at(&self, index: usize) -> ::core::option::Option<&str> {
-        match index {
-            0usize => ::core::option::Option::Some("field"),
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn field_len(&self) -> usize {
-        1usize
-    }
-    fn iter_fields(&self) -> bevy_reflect::FieldIter {
-        bevy_reflect::FieldIter::new(self)
-    }
-    fn clone_dynamic(&self) -> bevy_reflect::DynamicStruct {
-        let mut dynamic: bevy_reflect::DynamicStruct = ::core::default::Default::default();
-        dynamic
-            .set_represented_type(
-                bevy_reflect::Reflect::get_represented_type_info(self),
-            );
-        dynamic
-            .insert_boxed("field", bevy_reflect::Reflect::clone_value(&self.field));
-        dynamic
-    }
-}
-
 impl bevy_reflect::Reflect for MweReflected
 where
     MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
@@ -131,7 +66,7 @@ where
     }
     #[inline]
     fn clone_value(&self) -> ::std::boxed::Box<dyn bevy_reflect::Reflect> {
-        ::std::boxed::Box::new(bevy_reflect::Struct::clone_dynamic(self))
+        todo!()
     }
     #[inline]
     fn set(
@@ -146,27 +81,7 @@ where
         &mut self,
         value: &dyn bevy_reflect::Reflect,
     ) -> ::core::result::Result<(), bevy_reflect::ApplyError> {
-        if let bevy_reflect::ReflectRef::Struct(struct_value) = bevy_reflect::Reflect::reflect_ref(
-            value,
-        ) {
-            for (i, value) in ::core::iter::Iterator::enumerate(
-                bevy_reflect::Struct::iter_fields(struct_value),
-            ) {
-                let name = bevy_reflect::Struct::name_at(struct_value, i).unwrap();
-                if let ::core::option::Option::Some(v) = bevy_reflect::Struct::field_mut(
-                    self,
-                    name,
-                ) {
-                    bevy_reflect::Reflect::try_apply(v, value)?;
-                }
-            }
-        } else {
-            return ::core::result::Result::Err(bevy_reflect::ApplyError::MismatchedKinds {
-                from_kind: bevy_reflect::Reflect::reflect_kind(value),
-                to_kind: bevy_reflect::ReflectKind::Struct,
-            });
-        }
-        ::core::result::Result::Ok(())
+        todo!()
     }
     #[inline]
     fn reflect_kind(&self) -> bevy_reflect::ReflectKind {
@@ -174,21 +89,21 @@ where
     }
     #[inline]
     fn reflect_ref(&self) -> bevy_reflect::ReflectRef {
-        bevy_reflect::ReflectRef::Struct(self)
+        todo!()
     }
     #[inline]
     fn reflect_mut(&mut self) -> bevy_reflect::ReflectMut {
-        bevy_reflect::ReflectMut::Struct(self)
+        todo!()
     }
     #[inline]
     fn reflect_owned(self: ::std::boxed::Box<Self>) -> bevy_reflect::ReflectOwned {
-        bevy_reflect::ReflectOwned::Struct(self)
+        todo!()
     }
     fn reflect_partial_eq(
         &self,
         value: &dyn bevy_reflect::Reflect,
     ) -> ::core::option::Option<bool> {
-        bevy_reflect::struct_partial_eq(self, value)
+        todo!()
     }
 }
 
