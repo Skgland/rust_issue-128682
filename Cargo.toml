@@ -17,4 +17,4 @@ edition = "2021"
 crate-type = ["dylib"]
 
 [dependencies]
-bevy = { version = "0.14", features = ["dynamic_linking"], default-features = false}
+bevy_reflect = { version = "0.14", default-features = false}
