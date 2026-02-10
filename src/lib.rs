@@ -2,32 +2,11 @@
 
 use std::any::Any;
 
-use bevy_reflect::ReflectRef;
-
 pub struct MweReflected {
     pub field: MweUnreflected,
 }
 
 
-impl bevy_reflect::TypePath for MweReflected
-where
-{
-    fn type_path() -> &'static str {
-        "client::MweReflected"
-    }
-    fn short_type_path() -> &'static str {
-        "MweReflected"
-    }
-    fn type_ident() -> Option<&'static str> {
-        ::core::option::Option::Some("MweReflected")
-    }
-    fn crate_name() -> Option<&'static str> {
-        ::core::option::Option::Some("client".split(':').next().unwrap())
-    }
-    fn module_path() -> Option<&'static str> {
-        ::core::option::Option::Some("client")
-    }
-}
 
 impl Reflect for MweReflected
 where
@@ -116,7 +95,7 @@ where
 pub struct MweUnreflected;
 
 
-pub trait Reflect: bevy_reflect::DynamicTypePath + Any + Send + Sync {
+pub trait Reflect:  Any + Send + Sync {
     /// Returns the [`TypeInfo`] of the type _represented_ by this value.
     ///
     /// For most types, this will simply return their own `TypeInfo`.
