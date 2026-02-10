@@ -4,32 +4,6 @@ pub struct MweReflected {
     pub field: MweUnreflected,
 }
 
-#[allow(unused_mut)]
-impl bevy_reflect::GetTypeRegistration for MweReflected
-where
-    MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
-        + bevy_reflect::__macro_exports::RegisterForReflection,
-{
-    fn get_type_registration() -> bevy_reflect::TypeRegistration {
-        let mut registration = bevy_reflect::TypeRegistration::of::<Self>();
-        registration
-            .insert::<
-                bevy_reflect::ReflectFromPtr,
-            >(bevy_reflect::FromType::<Self>::from_type());
-        registration
-            .insert::<
-                bevy_reflect::ReflectFromReflect,
-            >(bevy_reflect::FromType::<Self>::from_type());
-        registration
-    }
-    #[inline(never)]
-    fn register_type_dependencies(registry: &mut bevy_reflect::TypeRegistry) {
-        <MweUnreflected as bevy_reflect::__macro_exports::RegisterForReflection>::__register(
-            registry,
-        );
-    }
-}
-
 impl bevy_reflect::Typed for MweReflected
 where
     MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
@@ -244,26 +218,6 @@ where
     }
 }
 
-impl bevy_reflect::FromReflect for MweReflected
-where
-    MweUnreflected: bevy_reflect::FromReflect + bevy_reflect::TypePath
-        + bevy_reflect::__macro_exports::RegisterForReflection,
-{
-    fn from_reflect(
-        reflect: &dyn bevy_reflect::Reflect,
-    ) -> ::core::option::Option<Self> {
-        if let bevy_reflect::ReflectRef::Struct(__ref_struct) = bevy_reflect::Reflect::reflect_ref(
-            reflect,
-        ) {
-            ::core::option::Option::Some(Self {
-                field: (|| <MweUnreflected as bevy_reflect::FromReflect>::from_reflect(
-                    bevy_reflect::Struct::field(__ref_struct, "field")?,
-                ))()?,
-            })
-        } else {
-            ::core::option::Option::None
-        }
-    }
-}
+
 
 pub struct MweUnreflected;
